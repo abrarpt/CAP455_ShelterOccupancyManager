@@ -1,5 +1,5 @@
 CA3 TEST EVIDENCE - Earthquake Shelter Occupancy Manager
-Generated: Sat Nov 28 11:26:23 UTC 2026
+Generated: Sat Nov 28 13:01:53 UTC 2026
 
 ================================================================
 T1  Empty file: every option must cope with no data
@@ -458,14 +458,3 @@ T18 Memory check with AddressSanitizer (leaks, bad access)
 ================================================================
 Exit code: 0
 No errors and no memory leaks reported (add, update, cancel, check-in, delete, sort, search, exit).
-
-================================================================
-T18b new / delete balance (every object created must be deleted, even if the input ends suddenly)
-================================================================
-normal session (update, check in, delete, sort):     new=24 delete=24 outstanding=0
-input ends at the menu:                              new=8 delete=8 outstanding=0
-input ends while adding a shelter:                   new=15 delete=15 outstanding=0
-input ends while updating (draft exists):            new=12 delete=12 outstanding=0
-input ends at the confirmation of an update:         new=12 delete=12 outstanding=0
-input ends at the confirmation of a check in:        new=13 delete=13 outstanding=0
-input ends at the confirmation of a delete:          new=10 delete=10 outstanding=0

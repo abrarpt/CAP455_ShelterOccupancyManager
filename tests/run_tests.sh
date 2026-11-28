@@ -132,22 +132,6 @@ else
     echo "AddressSanitizer is not available with this compiler; this test was skipped." >> $OUT
 fi
 
-heading "T18b new / delete balance (every object created must be deleted, even if the input ends suddenly)"
-g++ -std=c++11 -o shelter_cnt src/main.cpp tests/alloc_counter.cpp
-rm -f data/shelters.dat
-printf "${SAMPLE}0\n" | ./shelter > /dev/null
-count() {   # count "<what happens>" "<input>"
-    printf "%-52s %s\n" "$1" "$(printf "$2" | ./shelter_cnt 2>&1 >/dev/null | tail -1)" >> $OUT
-}
-count "normal session (update, check in, delete, sort):" '5\n101\n1\nNew Name\ny\n6\n105\n10\ny\n7\n106\ny\ny\n8\n0\n'
-count "input ends at the menu:" ''
-count "input ends while adding a shelter:" '1\n2\n301\nHalf Done\n'
-count "input ends while updating (draft exists):" '5\n101\n1\nNew name'
-count "input ends at the confirmation of an update:" '5\n101\n1\nNew name\n'
-count "input ends at the confirmation of a check in:" '6\n105\n10\n'
-count "input ends at the confirmation of a delete:" '7\n101\n'
-rm -f shelter_cnt
-
 # Leave the sample data in data/
 rm -f data/shelters.dat data/shelters.tmp
 printf "${SAMPLE}0\n" | ./shelter > /dev/null

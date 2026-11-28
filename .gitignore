@@ -1,6 +1,5 @@
 shelter
 shelter.exe
 shelter_asan
-shelter_cnt
 *.exe
 data/shelters.tmp

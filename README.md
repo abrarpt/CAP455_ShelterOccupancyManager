@@ -41,8 +41,8 @@ The file is meant for the same compiler/computer; do not edit it by hand.
 
 ## Tests
     bash tests/run_tests.sh
-rebuilds the program, resets the data file, runs the edge-case tests (T1 to T18b, including an
-AddressSanitizer memory check and a new/delete balance check) and writes `tests/CA3_test_evidence.txt`
+rebuilds the program, resets the data file, runs the edge-case tests (T1 to T18, including an
+AddressSanitizer memory check) and writes `tests/CA3_test_evidence.txt`
 (note: it leaves the sample data in `data/`). On Windows without bash, run the program by hand
 with the inputs listed in the test table of the CA3 report.
 
@@ -50,5 +50,5 @@ with the inputs listed in the test table of the CA3 report.
     /docs    reports (CA1, CA2, CA3), proposal, data dictionary, UML, flowcharts
     /src     main.cpp
     /data    shelters.dat (sample data)
-    /tests   run_tests.sh, alloc_counter.cpp, CA3_test_evidence.txt
+    /tests   run_tests.sh, CA3_test_evidence.txt
     README.md
