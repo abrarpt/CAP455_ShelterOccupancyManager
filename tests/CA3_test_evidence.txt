@@ -1,0 +1,471 @@
+CA3 TEST EVIDENCE - Earthquake Shelter Occupancy Manager
+Generated: Sat Nov 28 11:26:23 UTC 2026
+
+================================================================
+T1  Empty file: every option must cope with no data
+================================================================
+Keyboard input (each line = Enter): 2 , 3 , 1 , 4 , 5 , 1 , 6 , 1 , 7 , 1 , 8 , 0 , 
+----------------------------------------------------------------
+Enter choice: No shelters recorded yet.
+Enter choice: Enter Shelter ID to search: Shelter not found.
+Enter choice: No shelters recorded yet.
+Enter choice: Enter Shelter ID to update: Shelter not found.
+Enter choice: Enter Shelter ID: Shelter not found.
+Enter choice: Enter Shelter ID to delete: Shelter not found.
+Enter choice: No shelters recorded yet.
+Enter choice: Goodbye!
+
+================================================================
+T2  Create 6 shelters (General, School, Tent) + duplicate ID
+================================================================
+Keyboard input (each line = Enter): 1 , 2 , 101 , Govt School , Sector 5 , 200 , 150 , 8 , 1 , 1 , 102 , Community Hall , Model Town , 100 , 100 , 1 , 3 , 103 , Park Tent Camp , North Zone , 50 , 10 , 12 , 1 , 2 , 104 , City Public School , Ground Road , 1000 , 850 , 30 , 1 , 1 , 105 , Temple Dharamshala , Old City , 80 , 30 , 1 , 3 , 106 , River Bank Camp , East Zone , 120 , 20 , 25 , 1 , 1 , 101 , 0 , 
+----------------------------------------------------------------
+Enter choice: Shelter types: 1 General, 2 School, 3 Tent camp
+Choose type: Enter Shelter ID (1 - 999999): Enter shelter name: Enter area/location: Enter capacity (1 - 5000): Enter people currently inside: Enter number of classrooms in use (1 - 200): Shelter saved to file.
+Enter choice: Shelter types: 1 General, 2 School, 3 Tent camp
+Choose type: Enter Shelter ID (1 - 999999): Enter shelter name: Enter area/location: Enter capacity (1 - 5000): Enter people currently inside: Shelter saved to file.
+Enter choice: Shelter types: 1 General, 2 School, 3 Tent camp
+Choose type: Enter Shelter ID (1 - 999999): Enter shelter name: Enter area/location: Enter capacity (1 - 5000): Enter people currently inside: Enter number of tents (1 - 500): Shelter saved to file.
+Enter choice: Shelter types: 1 General, 2 School, 3 Tent camp
+Choose type: Enter Shelter ID (1 - 999999): Enter shelter name: Enter area/location: Enter capacity (1 - 5000): Enter people currently inside: Enter number of classrooms in use (1 - 200): Shelter saved to file.
+Enter choice: Shelter types: 1 General, 2 School, 3 Tent camp
+Choose type: Enter Shelter ID (1 - 999999): Enter shelter name: Enter area/location: Enter capacity (1 - 5000): Enter people currently inside: Shelter saved to file.
+Enter choice: Shelter types: 1 General, 2 School, 3 Tent camp
+Choose type: Enter Shelter ID (1 - 999999): Enter shelter name: Enter area/location: Enter capacity (1 - 5000): Enter people currently inside: Enter number of tents (1 - 500): Shelter saved to file.
+Enter choice: Shelter types: 1 General, 2 School, 3 Tent camp
+Choose type: Enter Shelter ID (1 - 999999): A shelter with this ID already exists.
+Enter choice: Goodbye!
+
+================================================================
+T3  RESTART: data and shelter types must still be there
+================================================================
+Keyboard input (each line = Enter): 2 , 8 , 0 , 
+----------------------------------------------------------------
+Enter choice: 
+--- All Shelters ---
+ID: 101 | Govt School | Type: School | Area: Sector 5 | Capacity: 200 | Occupied: 150 | Vacancy: 50 | AVAILABLE | Classrooms: 8
+ID: 102 | Community Hall | Type: General | Area: Model Town | Capacity: 100 | Occupied: 100 | Vacancy: 0 | FULL
+ID: 103 | Park Tent Camp | Type: Tent camp | Area: North Zone | Capacity: 50 | Occupied: 10 | Vacancy: 40 | AVAILABLE | Tents: 12
+ID: 104 | City Public School | Type: School | Area: Ground Road | Capacity: 1000 | Occupied: 850 | Vacancy: 150 | ALMOST FULL | Classrooms: 30
+ID: 105 | Temple Dharamshala | Type: General | Area: Old City | Capacity: 80 | Occupied: 30 | Vacancy: 50 | AVAILABLE
+ID: 106 | River Bank Camp | Type: Tent camp | Area: East Zone | Capacity: 120 | Occupied: 20 | Vacancy: 100 | AVAILABLE | Tents: 25
+Total shelters: 6
+Total free places: 390
+Enter choice: 
+--- Shelters sorted by free places (most first) ---
+ID: 104 | City Public School | Type: School | Area: Ground Road | Capacity: 1000 | Occupied: 850 | Vacancy: 150 | ALMOST FULL | Classrooms: 30
+ID: 106 | River Bank Camp | Type: Tent camp | Area: East Zone | Capacity: 120 | Occupied: 20 | Vacancy: 100 | AVAILABLE | Tents: 25
+ID: 101 | Govt School | Type: School | Area: Sector 5 | Capacity: 200 | Occupied: 150 | Vacancy: 50 | AVAILABLE | Classrooms: 8
+ID: 105 | Temple Dharamshala | Type: General | Area: Old City | Capacity: 80 | Occupied: 30 | Vacancy: 50 | AVAILABLE
+ID: 103 | Park Tent Camp | Type: Tent camp | Area: North Zone | Capacity: 50 | Occupied: 10 | Vacancy: 40 | AVAILABLE | Tents: 12
+ID: 102 | Community Hall | Type: General | Area: Model Town | Capacity: 100 | Occupied: 100 | Vacancy: 0 | FULL
+Enter choice: Goodbye!
+
+================================================================
+T4  Validation while adding (bad ID, empty/long text, bad numbers)
+================================================================
+Keyboard input (each line = Enter): 1 , 2 , abc , 0 , 107 ,  , A very very long shelter name here , Dev Hall , Zone 9 , 0 , 6000 , 100 , 150 , -1 , 40 , 0 , 5 , 2 , 0 , 
+----------------------------------------------------------------
+Enter choice: Shelter types: 1 General, 2 School, 3 Tent camp
+Choose type: Enter Shelter ID (1 - 999999): Invalid input. Please enter a number.
+Enter Shelter ID (1 - 999999): Please enter a number from 1 to 999999.
+Enter Shelter ID (1 - 999999): Enter shelter name: Text cannot be empty.
+Enter shelter name: Too long. Maximum 29 characters.
+Enter shelter name: Enter area/location: Enter capacity (1 - 5000): Please enter a number from 1 to 5000.
+Enter capacity (1 - 5000): Please enter a number from 1 to 5000.
+Enter capacity (1 - 5000): Enter people currently inside: Please enter a number from 0 to 100.
+Enter people currently inside: Please enter a number from 0 to 100.
+Enter people currently inside: Enter number of classrooms in use (1 - 200): Please enter a number from 1 to 200.
+Enter number of classrooms in use (1 - 200): Shelter saved to file.
+Enter choice: 
+--- All Shelters ---
+ID: 101 | Govt School | Type: School | Area: Sector 5 | Capacity: 200 | Occupied: 150 | Vacancy: 50 | AVAILABLE | Classrooms: 8
+ID: 102 | Community Hall | Type: General | Area: Model Town | Capacity: 100 | Occupied: 100 | Vacancy: 0 | FULL
+ID: 103 | Park Tent Camp | Type: Tent camp | Area: North Zone | Capacity: 50 | Occupied: 10 | Vacancy: 40 | AVAILABLE | Tents: 12
+ID: 104 | City Public School | Type: School | Area: Ground Road | Capacity: 1000 | Occupied: 850 | Vacancy: 150 | ALMOST FULL | Classrooms: 30
+ID: 105 | Temple Dharamshala | Type: General | Area: Old City | Capacity: 80 | Occupied: 30 | Vacancy: 50 | AVAILABLE
+ID: 106 | River Bank Camp | Type: Tent camp | Area: East Zone | Capacity: 120 | Occupied: 20 | Vacancy: 100 | AVAILABLE | Tents: 25
+ID: 107 | Dev Hall | Type: School | Area: Zone 9 | Capacity: 100 | Occupied: 40 | Vacancy: 60 | AVAILABLE | Classrooms: 5
+Total shelters: 7
+Total free places: 450
+Enter choice: Goodbye!
+
+================================================================
+T5  Search by ID: found and not found
+================================================================
+Keyboard input (each line = Enter): 3 , 103 , 3 , 999 , 0 , 
+----------------------------------------------------------------
+Enter choice: Enter Shelter ID to search: Found at record number 3:
+ID: 103 | Park Tent Camp | Type: Tent camp | Area: North Zone | Capacity: 50 | Occupied: 10 | Vacancy: 40 | AVAILABLE | Tents: 12
+--- Occupancy Report ---
+Shelter  : Park Tent Camp (North Zone)
+Type     : Tent camp
+Extra    : 12 tents
+Occupied : 10 / 50  (20.0%)
+Status   : AVAILABLE
+Enter choice: Enter Shelter ID to search: Shelter not found.
+Enter choice: Goodbye!
+
+================================================================
+T6  View by record number (random access with seekg)
+================================================================
+Keyboard input (each line = Enter): 4 , 2 , 4 , 0 , 9 , 5 , 0 , 
+----------------------------------------------------------------
+Enter choice: Enter record number (1 to 7): ID: 102 | Community Hall | Type: General | Area: Model Town | Capacity: 100 | Occupied: 100 | Vacancy: 0 | FULL
+Enter choice: Enter record number (1 to 7): Please enter a number from 1 to 7.
+Enter record number (1 to 7): Please enter a number from 1 to 7.
+Enter record number (1 to 7): ID: 105 | Temple Dharamshala | Type: General | Area: Old City | Capacity: 80 | Occupied: 30 | Vacancy: 50 | AVAILABLE
+Enter choice: Goodbye!
+
+================================================================
+T7  Safe update: confirm, cancel, limits, unknown ID
+================================================================
+Keyboard input (each line = Enter): 5 , 101 , 1 , Govt Senior School , y , 5 , 101 , 3 , 100 , 220 , y , 5 , 102 , 4 , 50 , n , 5 , 103 , 5 , 0 , 20 , y , 5 , 102 , 5 , 0 , 5 , 101 , 0 , 5 , 999 , 5 , 105 , 2 , Old City Ward 1 , maybe , y , 2 , 0 , 
+----------------------------------------------------------------
+Enter choice: Enter Shelter ID to update: Current record:
+ID: 101 | Govt School | Type: School | Area: Sector 5 | Capacity: 200 | Occupied: 150 | Vacancy: 50 | AVAILABLE | Classrooms: 8
+What do you want to change?
+1. Name
+2. Area
+3. Capacity
+4. People inside
+5. Number of classrooms
+0. Cancel
+Enter choice: Enter new name: New record:
+ID: 101 | Govt Senior School | Type: School | Area: Sector 5 | Capacity: 200 | Occupied: 150 | Vacancy: 50 | AVAILABLE | Classrooms: 8
+Save this change? (y/n): Record updated.
+Enter choice: Enter Shelter ID to update: Current record:
+ID: 101 | Govt Senior School | Type: School | Area: Sector 5 | Capacity: 200 | Occupied: 150 | Vacancy: 50 | AVAILABLE | Classrooms: 8
+What do you want to change?
+1. Name
+2. Area
+3. Capacity
+4. People inside
+5. Number of classrooms
+0. Cancel
+Enter choice: Enter new capacity (150 - 5000): Please enter a number from 150 to 5000.
+Enter new capacity (150 - 5000): New record:
+ID: 101 | Govt Senior School | Type: School | Area: Sector 5 | Capacity: 220 | Occupied: 150 | Vacancy: 70 | AVAILABLE | Classrooms: 8
+Save this change? (y/n): Record updated.
+Enter choice: Enter Shelter ID to update: Current record:
+ID: 102 | Community Hall | Type: General | Area: Model Town | Capacity: 100 | Occupied: 100 | Vacancy: 0 | FULL
+What do you want to change?
+1. Name
+2. Area
+3. Capacity
+4. People inside
+0. Cancel
+Enter choice: Enter new number of people inside (0 - 100): New record:
+ID: 102 | Community Hall | Type: General | Area: Model Town | Capacity: 100 | Occupied: 50 | Vacancy: 50 | AVAILABLE
+Save this change? (y/n): Cancelled. Nothing was changed.
+Enter choice: Enter Shelter ID to update: Current record:
+ID: 103 | Park Tent Camp | Type: Tent camp | Area: North Zone | Capacity: 50 | Occupied: 10 | Vacancy: 40 | AVAILABLE | Tents: 12
+What do you want to change?
+1. Name
+2. Area
+3. Capacity
+4. People inside
+5. Number of tents
+0. Cancel
+Enter choice: Enter number of tents (1 - 500): Please enter a number from 1 to 500.
+Enter number of tents (1 - 500): New record:
+ID: 103 | Park Tent Camp | Type: Tent camp | Area: North Zone | Capacity: 50 | Occupied: 10 | Vacancy: 40 | AVAILABLE | Tents: 20
+Save this change? (y/n): Record updated.
+Enter choice: Enter Shelter ID to update: Current record:
+ID: 102 | Community Hall | Type: General | Area: Model Town | Capacity: 100 | Occupied: 100 | Vacancy: 0 | FULL
+What do you want to change?
+1. Name
+2. Area
+3. Capacity
+4. People inside
+0. Cancel
+Enter choice: Please enter a number from 0 to 4.
+Enter choice: Update cancelled.
+Enter choice: Enter Shelter ID to update: Current record:
+ID: 101 | Govt Senior School | Type: School | Area: Sector 5 | Capacity: 220 | Occupied: 150 | Vacancy: 70 | AVAILABLE | Classrooms: 8
+What do you want to change?
+1. Name
+2. Area
+3. Capacity
+4. People inside
+5. Number of classrooms
+0. Cancel
+Enter choice: Update cancelled.
+Enter choice: Enter Shelter ID to update: Shelter not found.
+Enter choice: Enter Shelter ID to update: Current record:
+ID: 105 | Temple Dharamshala | Type: General | Area: Old City | Capacity: 80 | Occupied: 30 | Vacancy: 50 | AVAILABLE
+What do you want to change?
+1. Name
+2. Area
+3. Capacity
+4. People inside
+0. Cancel
+Enter choice: Enter new area: New record:
+ID: 105 | Temple Dharamshala | Type: General | Area: Old City Ward 1 | Capacity: 80 | Occupied: 30 | Vacancy: 50 | AVAILABLE
+Save this change? (y/n): Please type y or n.
+Save this change? (y/n): Record updated.
+Enter choice: 
+--- All Shelters ---
+ID: 101 | Govt Senior School | Type: School | Area: Sector 5 | Capacity: 220 | Occupied: 150 | Vacancy: 70 | AVAILABLE | Classrooms: 8
+ID: 102 | Community Hall | Type: General | Area: Model Town | Capacity: 100 | Occupied: 100 | Vacancy: 0 | FULL
+ID: 103 | Park Tent Camp | Type: Tent camp | Area: North Zone | Capacity: 50 | Occupied: 10 | Vacancy: 40 | AVAILABLE | Tents: 20
+ID: 104 | City Public School | Type: School | Area: Ground Road | Capacity: 1000 | Occupied: 850 | Vacancy: 150 | ALMOST FULL | Classrooms: 30
+ID: 105 | Temple Dharamshala | Type: General | Area: Old City Ward 1 | Capacity: 80 | Occupied: 30 | Vacancy: 50 | AVAILABLE
+ID: 106 | River Bank Camp | Type: Tent camp | Area: East Zone | Capacity: 120 | Occupied: 20 | Vacancy: 100 | AVAILABLE | Tents: 25
+ID: 107 | Dev Hall | Type: School | Area: Zone 9 | Capacity: 100 | Occupied: 40 | Vacancy: 60 | AVAILABLE | Classrooms: 5
+Total shelters: 7
+Total free places: 470
+Enter choice: Goodbye!
+
+================================================================
+T8  RESTART: confirmed updates saved, cancelled update not saved
+================================================================
+Keyboard input (each line = Enter): 2 , 0 , 
+----------------------------------------------------------------
+Enter choice: 
+--- All Shelters ---
+ID: 101 | Govt Senior School | Type: School | Area: Sector 5 | Capacity: 220 | Occupied: 150 | Vacancy: 70 | AVAILABLE | Classrooms: 8
+ID: 102 | Community Hall | Type: General | Area: Model Town | Capacity: 100 | Occupied: 100 | Vacancy: 0 | FULL
+ID: 103 | Park Tent Camp | Type: Tent camp | Area: North Zone | Capacity: 50 | Occupied: 10 | Vacancy: 40 | AVAILABLE | Tents: 20
+ID: 104 | City Public School | Type: School | Area: Ground Road | Capacity: 1000 | Occupied: 850 | Vacancy: 150 | ALMOST FULL | Classrooms: 30
+ID: 105 | Temple Dharamshala | Type: General | Area: Old City Ward 1 | Capacity: 80 | Occupied: 30 | Vacancy: 50 | AVAILABLE
+ID: 106 | River Bank Camp | Type: Tent camp | Area: East Zone | Capacity: 120 | Occupied: 20 | Vacancy: 100 | AVAILABLE | Tents: 25
+ID: 107 | Dev Hall | Type: School | Area: Zone 9 | Capacity: 100 | Occupied: 40 | Vacancy: 60 | AVAILABLE | Classrooms: 5
+Total shelters: 7
+Total free places: 470
+Enter choice: Goodbye!
+
+================================================================
+T9  Check in / check out (operator += and -=)
+================================================================
+Keyboard input (each line = Enter): 6 , 105 , 20 , y , 6 , 105 , 100 , 6 , 105 , -60 , 6 , 105 , -10 , n , 6 , 105 , 0 , 6 , 102 , 1 , 6 , 105 , abc , -10 , y , 6 , 999 , 2 , 0 , 
+----------------------------------------------------------------
+Enter choice: Enter Shelter ID: Current record:
+ID: 105 | Temple Dharamshala | Type: General | Area: Old City Ward 1 | Capacity: 80 | Occupied: 30 | Vacancy: 50 | AVAILABLE
+People to check in (+) or check out (-): New record:
+ID: 105 | Temple Dharamshala | Type: General | Area: Old City Ward 1 | Capacity: 80 | Occupied: 50 | Vacancy: 30 | AVAILABLE
+Save this change? (y/n): Record updated.
+Enter choice: Enter Shelter ID: Current record:
+ID: 105 | Temple Dharamshala | Type: General | Area: Old City Ward 1 | Capacity: 80 | Occupied: 50 | Vacancy: 30 | AVAILABLE
+People to check in (+) or check out (-): Not enough space: only 30 places are free.
+Enter choice: Enter Shelter ID: Current record:
+ID: 105 | Temple Dharamshala | Type: General | Area: Old City Ward 1 | Capacity: 80 | Occupied: 50 | Vacancy: 30 | AVAILABLE
+People to check in (+) or check out (-): Only 50 people are inside. Cannot check out that many.
+Enter choice: Enter Shelter ID: Current record:
+ID: 105 | Temple Dharamshala | Type: General | Area: Old City Ward 1 | Capacity: 80 | Occupied: 50 | Vacancy: 30 | AVAILABLE
+People to check in (+) or check out (-): New record:
+ID: 105 | Temple Dharamshala | Type: General | Area: Old City Ward 1 | Capacity: 80 | Occupied: 40 | Vacancy: 40 | AVAILABLE
+Save this change? (y/n): Cancelled. Nothing was changed.
+Enter choice: Enter Shelter ID: Current record:
+ID: 105 | Temple Dharamshala | Type: General | Area: Old City Ward 1 | Capacity: 80 | Occupied: 50 | Vacancy: 30 | AVAILABLE
+People to check in (+) or check out (-): No change.
+Enter choice: Enter Shelter ID: Current record:
+ID: 102 | Community Hall | Type: General | Area: Model Town | Capacity: 100 | Occupied: 100 | Vacancy: 0 | FULL
+People to check in (+) or check out (-): Not enough space: only 0 places are free.
+Enter choice: Enter Shelter ID: Current record:
+ID: 105 | Temple Dharamshala | Type: General | Area: Old City Ward 1 | Capacity: 80 | Occupied: 50 | Vacancy: 30 | AVAILABLE
+People to check in (+) or check out (-): Invalid input. Please enter a number.
+People to check in (+) or check out (-): New record:
+ID: 105 | Temple Dharamshala | Type: General | Area: Old City Ward 1 | Capacity: 80 | Occupied: 40 | Vacancy: 40 | AVAILABLE
+Save this change? (y/n): Record updated.
+Enter choice: Enter Shelter ID: Shelter not found.
+Enter choice: 
+--- All Shelters ---
+ID: 101 | Govt Senior School | Type: School | Area: Sector 5 | Capacity: 220 | Occupied: 150 | Vacancy: 70 | AVAILABLE | Classrooms: 8
+ID: 102 | Community Hall | Type: General | Area: Model Town | Capacity: 100 | Occupied: 100 | Vacancy: 0 | FULL
+ID: 103 | Park Tent Camp | Type: Tent camp | Area: North Zone | Capacity: 50 | Occupied: 10 | Vacancy: 40 | AVAILABLE | Tents: 20
+ID: 104 | City Public School | Type: School | Area: Ground Road | Capacity: 1000 | Occupied: 850 | Vacancy: 150 | ALMOST FULL | Classrooms: 30
+ID: 105 | Temple Dharamshala | Type: General | Area: Old City Ward 1 | Capacity: 80 | Occupied: 40 | Vacancy: 40 | AVAILABLE
+ID: 106 | River Bank Camp | Type: Tent camp | Area: East Zone | Capacity: 120 | Occupied: 20 | Vacancy: 100 | AVAILABLE | Tents: 25
+ID: 107 | Dev Hall | Type: School | Area: Zone 9 | Capacity: 100 | Occupied: 40 | Vacancy: 60 | AVAILABLE | Classrooms: 5
+Total shelters: 7
+Total free places: 460
+Enter choice: Goodbye!
+
+================================================================
+T10 Sorted view (operator <)
+================================================================
+Keyboard input (each line = Enter): 8 , 0 , 
+----------------------------------------------------------------
+Enter choice: 
+--- Shelters sorted by free places (most first) ---
+ID: 104 | City Public School | Type: School | Area: Ground Road | Capacity: 1000 | Occupied: 850 | Vacancy: 150 | ALMOST FULL | Classrooms: 30
+ID: 106 | River Bank Camp | Type: Tent camp | Area: East Zone | Capacity: 120 | Occupied: 20 | Vacancy: 100 | AVAILABLE | Tents: 25
+ID: 101 | Govt Senior School | Type: School | Area: Sector 5 | Capacity: 220 | Occupied: 150 | Vacancy: 70 | AVAILABLE | Classrooms: 8
+ID: 107 | Dev Hall | Type: School | Area: Zone 9 | Capacity: 100 | Occupied: 40 | Vacancy: 60 | AVAILABLE | Classrooms: 5
+ID: 103 | Park Tent Camp | Type: Tent camp | Area: North Zone | Capacity: 50 | Occupied: 10 | Vacancy: 40 | AVAILABLE | Tents: 20
+ID: 105 | Temple Dharamshala | Type: General | Area: Old City Ward 1 | Capacity: 80 | Occupied: 40 | Vacancy: 40 | AVAILABLE
+ID: 102 | Community Hall | Type: General | Area: Model Town | Capacity: 100 | Occupied: 100 | Vacancy: 0 | FULL
+Enter choice: Goodbye!
+
+================================================================
+T11 Safe delete: not found, cancel, double confirm, first, middle, last, re-add
+================================================================
+Keyboard input (each line = Enter): 7 , 999 , 7 , 105 , n , 7 , 106 , y , n , 7 , 102 , y , y , 7 , 101 , y , y , 2 , 3 , 102 , 1 , 1 , 102 , Rebuilt Hall , Model Town , 100 , 0 , 7 , 102 , y , 2 , 0 , 
+----------------------------------------------------------------
+Enter choice: Enter Shelter ID to delete: Shelter not found.
+Enter choice: Enter Shelter ID to delete: Shelter to delete:
+ID: 105 | Temple Dharamshala | Type: General | Area: Old City Ward 1 | Capacity: 80 | Occupied: 40 | Vacancy: 40 | AVAILABLE
+WARNING: 40 people are still staying here.
+Delete this shelter permanently? (y/n): Delete cancelled.
+Enter choice: Enter Shelter ID to delete: Shelter to delete:
+ID: 106 | River Bank Camp | Type: Tent camp | Area: East Zone | Capacity: 120 | Occupied: 20 | Vacancy: 100 | AVAILABLE | Tents: 25
+WARNING: 20 people are still staying here.
+Delete this shelter permanently? (y/n): The shelter is not empty. Are you really sure? (y/n): Delete cancelled.
+Enter choice: Enter Shelter ID to delete: Shelter to delete:
+ID: 102 | Community Hall | Type: General | Area: Model Town | Capacity: 100 | Occupied: 100 | Vacancy: 0 | FULL
+WARNING: 100 people are still staying here.
+Delete this shelter permanently? (y/n): The shelter is not empty. Are you really sure? (y/n): Shelter deleted.
+Enter choice: Enter Shelter ID to delete: Shelter to delete:
+ID: 101 | Govt Senior School | Type: School | Area: Sector 5 | Capacity: 220 | Occupied: 150 | Vacancy: 70 | AVAILABLE | Classrooms: 8
+WARNING: 150 people are still staying here.
+Delete this shelter permanently? (y/n): The shelter is not empty. Are you really sure? (y/n): Shelter deleted.
+Enter choice: 
+--- All Shelters ---
+ID: 103 | Park Tent Camp | Type: Tent camp | Area: North Zone | Capacity: 50 | Occupied: 10 | Vacancy: 40 | AVAILABLE | Tents: 20
+ID: 104 | City Public School | Type: School | Area: Ground Road | Capacity: 1000 | Occupied: 850 | Vacancy: 150 | ALMOST FULL | Classrooms: 30
+ID: 105 | Temple Dharamshala | Type: General | Area: Old City Ward 1 | Capacity: 80 | Occupied: 40 | Vacancy: 40 | AVAILABLE
+ID: 106 | River Bank Camp | Type: Tent camp | Area: East Zone | Capacity: 120 | Occupied: 20 | Vacancy: 100 | AVAILABLE | Tents: 25
+ID: 107 | Dev Hall | Type: School | Area: Zone 9 | Capacity: 100 | Occupied: 40 | Vacancy: 60 | AVAILABLE | Classrooms: 5
+Total shelters: 5
+Total free places: 390
+Enter choice: Enter Shelter ID to search: Shelter not found.
+Enter choice: Shelter types: 1 General, 2 School, 3 Tent camp
+Choose type: Enter Shelter ID (1 - 999999): Enter shelter name: Enter area/location: Enter capacity (1 - 5000): Enter people currently inside: Shelter saved to file.
+Enter choice: Enter Shelter ID to delete: Shelter to delete:
+ID: 102 | Rebuilt Hall | Type: General | Area: Model Town | Capacity: 100 | Occupied: 0 | Vacancy: 100 | AVAILABLE
+Delete this shelter permanently? (y/n): Shelter deleted.
+Enter choice: 
+--- All Shelters ---
+ID: 103 | Park Tent Camp | Type: Tent camp | Area: North Zone | Capacity: 50 | Occupied: 10 | Vacancy: 40 | AVAILABLE | Tents: 20
+ID: 104 | City Public School | Type: School | Area: Ground Road | Capacity: 1000 | Occupied: 850 | Vacancy: 150 | ALMOST FULL | Classrooms: 30
+ID: 105 | Temple Dharamshala | Type: General | Area: Old City Ward 1 | Capacity: 80 | Occupied: 40 | Vacancy: 40 | AVAILABLE
+ID: 106 | River Bank Camp | Type: Tent camp | Area: East Zone | Capacity: 120 | Occupied: 20 | Vacancy: 100 | AVAILABLE | Tents: 25
+ID: 107 | Dev Hall | Type: School | Area: Zone 9 | Capacity: 100 | Occupied: 40 | Vacancy: 60 | AVAILABLE | Classrooms: 5
+Total shelters: 5
+Total free places: 390
+Enter choice: Goodbye!
+
+================================================================
+T12 RESTART: file must match the array after the deletes
+================================================================
+Keyboard input (each line = Enter): 2 , 0 , 
+----------------------------------------------------------------
+Enter choice: 
+--- All Shelters ---
+ID: 103 | Park Tent Camp | Type: Tent camp | Area: North Zone | Capacity: 50 | Occupied: 10 | Vacancy: 40 | AVAILABLE | Tents: 20
+ID: 104 | City Public School | Type: School | Area: Ground Road | Capacity: 1000 | Occupied: 850 | Vacancy: 150 | ALMOST FULL | Classrooms: 30
+ID: 105 | Temple Dharamshala | Type: General | Area: Old City Ward 1 | Capacity: 80 | Occupied: 40 | Vacancy: 40 | AVAILABLE
+ID: 106 | River Bank Camp | Type: Tent camp | Area: East Zone | Capacity: 120 | Occupied: 20 | Vacancy: 100 | AVAILABLE | Tents: 25
+ID: 107 | Dev Hall | Type: School | Area: Zone 9 | Capacity: 100 | Occupied: 40 | Vacancy: 60 | AVAILABLE | Classrooms: 5
+Total shelters: 5
+Total free places: 390
+Enter choice: Goodbye!
+
+================================================================
+FILE CHECK after T12: size of data/shelters.dat
+================================================================
+400 bytes = 5 records x 80 bytes
+
+================================================================
+T13 Delete the only shelter, then restart
+================================================================
+Keyboard input (each line = Enter): 1 , 1 , 201 , Only Camp , Hill Road , 10 , 0 , 7 , 201 , y , 2 , 0 , 
+----------------------------------------------------------------
+Enter choice: Shelter types: 1 General, 2 School, 3 Tent camp
+Choose type: Enter Shelter ID (1 - 999999): Enter shelter name: Enter area/location: Enter capacity (1 - 5000): Enter people currently inside: Shelter saved to file.
+Enter choice: Enter Shelter ID to delete: Shelter to delete:
+ID: 201 | Only Camp | Type: General | Area: Hill Road | Capacity: 10 | Occupied: 0 | Vacancy: 10 | AVAILABLE
+Delete this shelter permanently? (y/n): Shelter deleted.
+Enter choice: No shelters recorded yet.
+Enter choice: Goodbye!
+After the delete, file size = 0 bytes
+
+================================================================
+T13b RESTART with the empty file
+================================================================
+Keyboard input (each line = Enter): 2 , 0 , 
+----------------------------------------------------------------
+Enter choice: No shelters recorded yet.
+Enter choice: Goodbye!
+
+================================================================
+T14 Storage limit: add 50 shelters (all with the same free places), try a 51st, then sort
+================================================================
+Shelters saved: 50
+Enter choice: Storage full. Cannot add more shelters.
+Total shelters: 50
+File size = 4000 bytes (50 x 80 = 4000)
+Sorted view: shelters with equal free places keep their file order: yes (50 listed)
+
+================================================================
+T15 Main menu: text, out-of-range and negative choices
+================================================================
+Keyboard input (each line = Enter): 9 , xyz , -1 , 0 , 
+----------------------------------------------------------------
+Enter choice: Please enter a number from 0 to 8.
+Enter choice: Invalid input. Please enter a number.
+Enter choice: Please enter a number from 0 to 8.
+Enter choice: Goodbye!
+
+================================================================
+T16 Unsafe data files are refused (program must not corrupt them)
+================================================================
+a) 144 bytes (old 72-byte format, size not a multiple of 80):
+The data file does not match the current record size (80 bytes). It may be from an older version.
+Fix or move data/shelters.dat and run the program again.
+exit code: 1
+data file unchanged: yes
+b) valid values but unknown type code 9:
+The data file has a record with an unknown shelter type.
+Fix or move data/shelters.dat and run the program again.
+exit code: 1
+data file unchanged: yes
+c) 51 records (more than the limit of 50):
+The data file has more than 50 records.
+Fix or move data/shelters.dat and run the program again.
+exit code: 1
+data file unchanged: yes
+d) record with invalid values (ID 0, capacity 0, empty text):
+The data file contains a record with invalid values.
+Fix or move data/shelters.dat and run the program again.
+exit code: 1
+data file unchanged: yes
+e) the same ID 1 in two records:
+The data file contains the shelter ID 1 twice.
+Fix or move data/shelters.dat and run the program again.
+exit code: 1
+data file unchanged: yes
+f) name field of 30 letters with no end marker (must load safely, shows 29 letters):
+ID: 1 | AAAAAAAAAAAAAAAAAAAAAAAAAAAAA | Type: General | Area: B | Capacity: 10 | Occupied: 0 | Vacancy: 10 | AVAILABLE
+
+================================================================
+T17 Input ends suddenly (no hang, no crash)
+================================================================
+a) no input at all:
+Enter choice: 
+Input ended. Exiting.
+exit code: 0
+b) input ends in the middle of adding a shelter:
+Enter choice: Shelter types: 1 General, 2 School, 3 Tent camp
+Choose type: Enter Shelter ID (1 - 999999): Enter shelter name: Enter area/location: 
+Input ended. Exiting.
+exit code: 0
+Data file after b): ls: cannot access 'data/shelters.dat': No such file or directory (nothing was saved)
+
+================================================================
+T18 Memory check with AddressSanitizer (leaks, bad access)
+================================================================
+Exit code: 0
+No errors and no memory leaks reported (add, update, cancel, check-in, delete, sort, search, exit).
+
+================================================================
+T18b new / delete balance (every object created must be deleted, even if the input ends suddenly)
+================================================================
+normal session (update, check in, delete, sort):     new=24 delete=24 outstanding=0
+input ends at the menu:                              new=8 delete=8 outstanding=0
+input ends while adding a shelter:                   new=15 delete=15 outstanding=0
+input ends while updating (draft exists):            new=12 delete=12 outstanding=0
+input ends at the confirmation of an update:         new=12 delete=12 outstanding=0
+input ends at the confirmation of a check in:        new=13 delete=13 outstanding=0
+input ends at the confirmation of a delete:          new=10 delete=10 outstanding=0
